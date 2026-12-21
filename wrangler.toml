@@ -6,6 +6,6 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "dance-reg-db"
-# 部署到 Cloudflare 前，請先執行 `npx wrangler d1 create dance-reg-db` 並將取得的 database_id 填入下方
-database_id = "00000000-0000-0000-0000-000000000000"
+# 已綁定遠端 Cloudflare D1 資料庫 (APAC)，供 Pages Functions 透過 env.DB 存取
+database_id = "b34223ab-7263-4e8f-883f-cb049a34e1e0"
 migrations_dir = "migrations"
