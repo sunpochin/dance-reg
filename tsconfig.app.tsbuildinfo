@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/pages/adminpage.tsx","./src/pages/checkinpage.tsx","./src/pages/orderlookuppage.tsx","./src/pages/registerpage.tsx","./shared/pricing.ts"],"version":"5.8.3"}

@@ -1,0 +1,4 @@
+# 複製此檔案為 .dev.vars 供本地 wrangler pages dev 使用（切勿提交 .dev.vars 至 Git）
+ADMIN_PASSCODE=salsa2026
+EMAIL_WEBHOOK_URL=
+EMAIL_WEBHOOK_SECRET=
