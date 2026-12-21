@@ -92,9 +92,9 @@ export function OrderLookupPage({ token, onBackHome }: OrderLookupPageProps) {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-stone-200/80">
+      <div className="rounded-3xl border-2 border-zinc-950 bg-white p-6 shadow-[6px_6px_0px_0px_rgba(24,24,27,0.08)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-stone-500">
+          <span className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-black tracking-wide text-zinc-700">
             訂單編號 {order.order_code}
           </span>
           <span className={`rounded-full px-3 py-1 text-xs font-bold ${badge.className}`}>
@@ -102,12 +102,12 @@ export function OrderLookupPage({ token, onBackHome }: OrderLookupPageProps) {
           </span>
         </div>
 
-        <h1 className="mt-2 text-xl font-bold text-stone-900">{order.event_title}</h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <h1 className="mt-3 text-xl font-black tracking-tight text-zinc-950">{order.event_title}</h1>
+        <p className="mt-1 text-sm text-zinc-600">
           報名人：<strong>{order.name}</strong>（{order.role === 'leader' ? 'Leader' : 'Follower'}）
         </p>
 
-        <div className="mt-4 divide-y divide-stone-100 rounded-2xl bg-stone-50 px-4">
+        <div className="mt-4 divide-y divide-zinc-200/70 rounded-2xl bg-zinc-50 px-4">
           {items.map((item) => (
             <div key={item.id} className="flex items-center justify-between py-3 text-sm">
               <div>
@@ -123,9 +123,9 @@ export function OrderLookupPage({ token, onBackHome }: OrderLookupPageProps) {
           ))}
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-4">
-          <span className="text-sm text-stone-600">應付總金額</span>
-          <span className="text-2xl font-bold text-stone-900">
+        <div className="mt-4 flex items-center justify-between border-t border-zinc-200 pt-4">
+          <span className="text-sm font-bold text-zinc-600">應付總金額</span>
+          <span className="text-2xl font-black text-zinc-950 tabular-nums">
             NT$ {order.total_amount.toLocaleString()}
           </span>
         </div>
@@ -133,7 +133,7 @@ export function OrderLookupPage({ token, onBackHome }: OrderLookupPageProps) {
         <button
           type="button"
           onClick={handleCopyLink}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-stone-300 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-zinc-200 py-2.5 text-xs font-bold text-zinc-700 transition hover:border-zinc-950 hover:bg-zinc-50"
         >
           <Copy className="h-3.5 w-3.5" />
           {copied ? '已複製此訂單專屬連結！' : '複製此訂單專屬查詢連結（建議留存）'}
@@ -141,19 +141,19 @@ export function OrderLookupPage({ token, onBackHome }: OrderLookupPageProps) {
       </div>
 
       {canReport && (
-        <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-stone-200/80">
+        <div className="rounded-3xl border-2 border-zinc-950 bg-white p-6 shadow-[6px_6px_0px_0px_rgba(24,24,27,0.08)]">
           <div className="flex items-center gap-2">
-            <CreditCard className="h-5 w-5 text-pink-600" />
-            <h2 className="text-lg font-bold text-stone-900">匯款資訊與末五碼回報</h2>
+            <CreditCard className="h-5 w-5 text-violet-600" />
+            <h2 className="text-lg font-black text-zinc-950">匯款資訊與末五碼回報</h2>
           </div>
 
-          <pre className="mt-3 whitespace-pre-wrap rounded-2xl bg-stone-50 p-4 font-sans text-sm leading-relaxed text-stone-700">
+          <pre className="mt-3 whitespace-pre-wrap rounded-2xl bg-zinc-950 p-4 font-sans text-sm leading-relaxed text-zinc-100">
             {order.bank_info}
           </pre>
 
           <form onSubmit={handleSubmitPayment} className="mt-4 space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-bold text-zinc-700">
                 匯款帳號末五碼 *
               </label>
               <input
@@ -163,35 +163,35 @@ export function OrderLookupPage({ token, onBackHome }: OrderLookupPageProps) {
                 maxLength={5}
                 inputMode="numeric"
                 placeholder="請輸入 5 位數字（如 24680）"
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-pink-500"
+                className="w-full rounded-xl border-2 border-zinc-200 px-3.5 py-2.5 text-sm font-medium outline-none transition focus:border-zinc-950"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-bold text-zinc-700">
                 備註（例如代匯人姓名 / LINE Pay）
               </label>
               <input
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="選填"
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-pink-500"
+                className="w-full rounded-xl border-2 border-zinc-200 px-3.5 py-2.5 text-sm font-medium outline-none transition focus:border-zinc-950"
               />
             </div>
 
             {message && (
-              <div className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+              <div className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
                 {message}
               </div>
             )}
             {error && (
-              <div className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>
+              <div className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">{error}</div>
             )}
 
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-2xl bg-pink-600 py-3 text-sm font-bold text-white hover:bg-pink-700 disabled:bg-stone-300"
+              className="w-full rounded-2xl bg-zinc-950 py-3.5 text-sm font-black text-lime-300 transition hover:bg-violet-600 hover:text-white disabled:bg-zinc-200 disabled:text-zinc-400"
             >
               {saving ? '送出中...' : order.payment_last5 ? '更新末五碼' : '送出末五碼'}
             </button>
