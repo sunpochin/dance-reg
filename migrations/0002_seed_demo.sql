@@ -12,10 +12,10 @@ INSERT OR IGNORE INTO events (
 ) VALUES (
   'evt_ritmo_2026_spring',
   'ritmo-spring-weekend',
-  'Ritmo Salsa 週末工作坊 & 週日舞會',
+  'Dance otherwise we are lost 課程報名',
   '6 堂主題工作坊 + 週日夜晚 Social Party，早鳥與組合套票優惠同步計算',
-  '台北市大安區忠孝東路四段（近忠孝敦化站 3 號出口）',
-  '銀行代碼：822（中國信託）\n帳號：1234-5678-9012\n戶名：Ritmo 舞蹈工作室\n（亦可於現場/LINE Pay 轉帳後回填末五碼）',
+  '捷運地下街',
+  '銀行代碼：822（中國信託）\n帳號：1234-5678-9012\n戶名：Dance otherwise we are lost\n（亦可於現場/LINE Pay 轉帳後回填末五碼）',
   '2027-01-10T23:59:59+08:00',
   '{"earlyBirdWorkshopBundles":{"2":1250,"3":1800,"4":2300,"5":2750},"regularWorkshopBundles":{"2":1450,"3":2100,"4":2650,"5":3150},"earlyBirdFullPassPrice":3250,"regularFullPassPrice":3650}',
   1

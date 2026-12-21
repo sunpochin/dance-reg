@@ -66,13 +66,13 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
     return (
       <form
         onSubmit={handleLogin}
-        className="mx-auto max-w-sm rounded-3xl bg-white p-6 shadow-sm ring-1 ring-stone-200/80"
+        className="mx-auto max-w-sm rounded-3xl bg-white p-6 shadow-sm ring-1 ring-zinc-200/80"
       >
-        <div className="flex items-center gap-2 text-stone-900">
-          <Lock className="h-5 w-5 text-pink-600" />
+        <div className="flex items-center gap-2 text-zinc-950">
+          <Lock className="h-5 w-5 text-violet-600" />
           <h1 className="text-lg font-bold">現場簽到工作台</h1>
         </div>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-zinc-500">
           請輸入工作人員通行碼（本地預設示範碼為 salsa2026）
         </p>
         <input
@@ -81,12 +81,12 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
           value={inputCode}
           onChange={(e) => setInputCode(e.target.value)}
           placeholder="請輸入通行碼"
-          className="mt-4 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-pink-500"
+          className="mt-4 w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-zinc-950"
         />
         {authError && <p className="mt-2 text-xs text-rose-600">{authError}</p>}
         <button
           type="submit"
-          className="mt-4 w-full rounded-xl bg-stone-900 py-2.5 text-sm font-bold text-white hover:bg-stone-800"
+          className="mt-4 w-full rounded-xl bg-zinc-950 py-2.5 text-sm font-bold text-white hover:bg-zinc-800"
         >
           進入簽到頁
         </button>
@@ -103,8 +103,8 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
             onClick={() => setTicketFilter('all')}
             className={`shrink-0 rounded-2xl border px-3.5 py-2 text-left text-xs transition ${
               ticketFilter === 'all'
-                ? 'border-stone-900 bg-stone-900 text-white'
-                : 'border-stone-200 bg-white text-stone-700'
+                ? 'border-zinc-950 bg-zinc-950 text-white'
+                : 'border-zinc-200 bg-white text-zinc-700'
             }`}
           >
             <div className="font-bold">全部場次</div>
@@ -118,8 +118,8 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
               onClick={() => setTicketFilter(t.id)}
               className={`shrink-0 rounded-2xl border px-3.5 py-2 text-left text-xs transition ${
                 ticketFilter === t.id
-                  ? 'border-stone-900 bg-stone-900 text-white'
-                  : 'border-stone-200 bg-white text-stone-700'
+                  ? 'border-zinc-950 bg-zinc-950 text-white'
+                  : 'border-zinc-200 bg-white text-zinc-700'
               }`}
             >
               <div className="font-bold">{t.name}</div>
@@ -129,23 +129,23 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
         </div>
       )}
 
-      <div className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-stone-200/80">
+      <div className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/80">
         <div className="flex items-center gap-3">
           <div className="relative flex-1">
-            <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜尋姓名、電話或編號"
-              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2.5 pr-3 pl-9 text-sm outline-none focus:border-pink-500 focus:bg-white"
+              className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pr-3 pl-9 text-sm outline-none focus:border-zinc-950 focus:bg-white"
             />
           </div>
 
           {data && (
             <div className="shrink-0 text-right">
-              <div className="text-xl font-bold text-stone-900">
+              <div className="text-xl font-bold text-zinc-950">
                 {data.summary.checkedInCount}
-                <span className="text-sm font-normal text-stone-500">
+                <span className="text-sm font-normal text-zinc-500">
                   {' '}
                   / {data.summary.totalRegistered} 人已到
                 </span>
@@ -155,11 +155,11 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
         </div>
 
         {data && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-stone-50 px-3.5 py-2.5 text-xs text-stone-600">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-zinc-50 px-3.5 py-2.5 text-xs text-zinc-600">
             <div>
               已報名 <strong>{data.summary.totalRegistered} 人</strong> · Leader{' '}
               {data.summary.leaderCount} · Follower {data.summary.followerCount}
-              <div className="mt-0.5 text-[11px] text-stone-400">
+              <div className="mt-0.5 text-[11px] text-zinc-400">
                 右上「已到」：任一票種簽到過就算 1 人
               </div>
             </div>
@@ -168,7 +168,7 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
               type="button"
               onClick={() => setAutoRefresh((v) => !v)}
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold ${
-                autoRefresh ? 'bg-emerald-100 text-emerald-700' : 'bg-stone-200 text-stone-600'
+                autoRefresh ? 'bg-emerald-100 text-emerald-700' : 'bg-zinc-200 text-zinc-600'
               }`}
             >
               <RefreshCw className="h-3 w-3" />
@@ -182,15 +182,15 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
         {data?.attendees.map((person) => (
           <div
             key={person.id}
-            className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-stone-200/80 sm:p-5"
+            className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/80 sm:p-5"
           >
             <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-stone-900">{person.name}</span>
-              <span className="rounded-full bg-pink-50 px-2.5 py-0.5 text-xs font-semibold capitalize text-pink-700">
+              <span className="text-lg font-bold text-zinc-950">{person.name}</span>
+              <span className="rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-semibold capitalize text-violet-700">
                 {person.role}
               </span>
             </div>
-            <div className="mt-0.5 text-xs text-stone-400">
+            <div className="mt-0.5 text-xs text-zinc-400">
               電話 …{person.phone_last4} · {person.order_code}
             </div>
 
@@ -205,12 +205,12 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
                       className={`flex items-center justify-between rounded-2xl border px-4 py-3 transition ${
                         checkedIn
                           ? 'border-emerald-300 bg-emerald-50/70'
-                          : 'border-stone-200 bg-white'
+                          : 'border-zinc-200 bg-white'
                       }`}
                     >
                       <div>
-                        <div className="font-bold text-stone-900">{item.ticket_name}</div>
-                        <div className="text-xs text-stone-500">{item.schedule_label}</div>
+                        <div className="font-bold text-zinc-950">{item.ticket_name}</div>
+                        <div className="text-xs text-zinc-500">{item.schedule_label}</div>
                       </div>
 
                       <button
@@ -220,7 +220,7 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
                         className={`min-w-[96px] rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                           checkedIn
                             ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                            : 'border border-stone-300 bg-white text-stone-800 hover:bg-stone-50'
+                            : 'border border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-50'
                         }`}
                       >
                         {checkedIn ? (
@@ -239,7 +239,7 @@ export function CheckinPage({ passcode, onAuthenticated }: CheckinPageProps) {
         ))}
 
         {data?.attendees.length === 0 && (
-          <div className="rounded-2xl bg-white p-10 text-center text-sm text-stone-400">
+          <div className="rounded-2xl bg-white p-10 text-center text-sm text-zinc-400">
             找不到已確認收款的學員
           </div>
         )}

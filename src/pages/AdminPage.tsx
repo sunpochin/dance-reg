@@ -91,13 +91,13 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
     return (
       <form
         onSubmit={handleLogin}
-        className="mx-auto max-w-sm rounded-3xl bg-white p-6 shadow-sm ring-1 ring-stone-200/80"
+        className="mx-auto max-w-sm rounded-3xl bg-white p-6 shadow-sm ring-1 ring-zinc-200/80"
       >
-        <div className="flex items-center gap-2 text-stone-900">
-          <Lock className="h-5 w-5 text-pink-600" />
+        <div className="flex items-center gap-2 text-zinc-950">
+          <Lock className="h-5 w-5 text-violet-600" />
           <h1 className="text-lg font-bold">管理者對帳後台</h1>
         </div>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-zinc-500">
           請輸入管理者通行碼（本地預設示範碼為 salsa2026）
         </p>
         <input
@@ -106,12 +106,12 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
           value={inputCode}
           onChange={(e) => setInputCode(e.target.value)}
           placeholder="請輸入通行碼"
-          className="mt-4 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-pink-500"
+          className="mt-4 w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-zinc-950"
         />
         {authError && <p className="mt-2 text-xs text-rose-600">{authError}</p>}
         <button
           type="submit"
-          className="mt-4 w-full rounded-xl bg-stone-900 py-2.5 text-sm font-bold text-white hover:bg-stone-800"
+          className="mt-4 w-full rounded-xl bg-zinc-950 py-2.5 text-sm font-bold text-white hover:bg-zinc-800"
         >
           登入後台
         </button>
@@ -121,7 +121,7 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
 
   return (
     <div className="space-y-4">
-      <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200/80">
+      <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-zinc-200/80">
         <div className="flex flex-wrap gap-2">
           {FILTER_TABS.map((tab) => {
             const count = data?.counts[tab.key] ?? 0;
@@ -133,8 +133,8 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
                 onClick={() => setStatusFilter(tab.key)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? 'bg-stone-900 text-white'
-                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                    ? 'bg-zinc-950 text-white'
+                    : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
                 }`}
               >
                 {tab.label} {count}
@@ -144,53 +144,53 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
         </div>
 
         <div className="relative mt-4">
-          <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" />
+          <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜尋 姓名、Email、電話、末五碼、訂單編號"
-            className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2.5 pr-4 pl-10 text-sm outline-none focus:border-pink-500 focus:bg-white"
+            className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2.5 pr-4 pl-10 text-sm outline-none focus:border-zinc-950 focus:bg-white"
           />
         </div>
       </div>
 
       {toast && (
-        <div className="flex items-center justify-between rounded-2xl bg-stone-900 px-4 py-3 text-xs font-medium text-white">
+        <div className="flex items-center justify-between rounded-2xl bg-zinc-950 px-4 py-3 text-xs font-medium text-white">
           <span>{toast}</span>
-          <button type="button" onClick={() => setToast(null)} className="text-stone-400 hover:text-white">
+          <button type="button" onClick={() => setToast(null)} className="text-zinc-400 hover:text-white">
             關閉
           </button>
         </div>
       )}
 
       {loading && !data ? (
-        <div className="py-12 text-center text-sm text-stone-500">載入訂單中...</div>
+        <div className="py-12 text-center text-sm text-zinc-500">載入訂單中...</div>
       ) : (
         <div className="space-y-3">
           {data?.orders.map((order) => (
             <div
               key={order.id}
-              className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200/80 sm:p-5"
+              className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/80 sm:p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-base font-bold text-stone-900">{order.name}</span>
-                    <span className="rounded-md bg-pink-50 px-2 py-0.5 text-xs font-semibold capitalize text-pink-700">
+                    <span className="text-base font-bold text-zinc-950">{order.name}</span>
+                    <span className="rounded-md bg-violet-50 px-2 py-0.5 text-xs font-semibold capitalize text-violet-700">
                       {order.role}
                     </span>
-                    <span className="text-xs text-stone-400">{order.order_code}</span>
+                    <span className="text-xs text-zinc-400">{order.order_code}</span>
                   </div>
-                  <div className="mt-1 text-xs text-stone-500">
+                  <div className="mt-1 text-xs text-zinc-500">
                     {order.email} · {order.phone}
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <div className="text-lg font-bold text-stone-900">
+                  <div className="text-lg font-bold text-zinc-950">
                     NT$ {order.total_amount.toLocaleString()}
                   </div>
-                  <div className="text-xs font-semibold text-stone-500">
+                  <div className="text-xs font-semibold text-zinc-500">
                     {order.payment_last5 ? `末五碼 ${order.payment_last5}` : '尚未回報末五碼'}
                   </div>
                 </div>
@@ -200,18 +200,18 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
                 {order.ticketNames.map((t) => (
                   <span
                     key={t}
-                    className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700"
+                    className="rounded-lg bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700"
                   >
                     {t}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 pt-3">
                 <button
                   type="button"
                   onClick={() => onOpenOrder(order.order_token)}
-                  className="text-xs font-semibold text-stone-500 underline hover:text-stone-800"
+                  className="text-xs font-semibold text-zinc-500 underline hover:text-zinc-800"
                 >
                   檢視學生查詢頁
                 </button>
@@ -221,7 +221,7 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
                     <button
                       type="button"
                       onClick={() => setConfirmTarget(order)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-pink-700"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-violet-700"
                     >
                       <Mail className="h-3.5 w-3.5" /> 確認收款並寄信
                     </button>
@@ -237,7 +237,7 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
                     <button
                       type="button"
                       onClick={() => handleStatusChange(order.id, 'cancelled')}
-                      className="inline-flex items-center gap-1 rounded-xl border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-600 hover:bg-stone-50"
+                      className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-600 hover:bg-zinc-50"
                     >
                       <XCircle className="h-3.5 w-3.5" /> 取消訂單
                     </button>
@@ -248,7 +248,7 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
           ))}
 
           {data?.orders.length === 0 && (
-            <div className="rounded-2xl bg-white p-10 text-center text-sm text-stone-400">
+            <div className="rounded-2xl bg-white p-10 text-center text-sm text-zinc-400">
               沒有符合條件的訂單
             </div>
           )}
@@ -258,28 +258,28 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
       {confirmTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl">
-            <h2 className="text-xl font-bold text-stone-900">確認收款並寄通知信？</h2>
+            <h2 className="text-xl font-bold text-zinc-950">確認收款並寄通知信？</h2>
 
-            <div className="mt-4 space-y-2 rounded-2xl bg-stone-50 p-4 text-sm">
+            <div className="mt-4 space-y-2 rounded-2xl bg-zinc-50 p-4 text-sm">
               <div className="flex justify-between">
-                <span className="text-stone-500">報名者</span>
-                <span className="font-bold text-stone-900">{confirmTarget.name}</span>
+                <span className="text-zinc-500">報名者</span>
+                <span className="font-bold text-zinc-950">{confirmTarget.name}</span>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="shrink-0 text-stone-500">票種</span>
-                <span className="text-right font-medium text-stone-800">
+                <span className="shrink-0 text-zinc-500">票種</span>
+                <span className="text-right font-medium text-zinc-800">
                   {confirmTarget.ticketNames.join('、')}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">應付</span>
-                <span className="font-bold text-stone-900">
+                <span className="text-zinc-500">應付</span>
+                <span className="font-bold text-zinc-950">
                   NT$ {confirmTarget.total_amount.toLocaleString()}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">付款回報</span>
-                <span className="font-semibold text-stone-800">
+                <span className="text-zinc-500">付款回報</span>
+                <span className="font-semibold text-zinc-800">
                   {confirmTarget.payment_last5
                     ? `末五碼 ${confirmTarget.payment_last5}`
                     : '未填末五碼（人工確認）'}
@@ -287,7 +287,7 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
               </div>
             </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-stone-600">
+            <p className="mt-4 text-xs leading-relaxed text-zinc-600">
               請先核對金額與銀行帳戶末五碼。確認後會寄「報名完成」通知信（
               {confirmTarget.locale === 'zh-TW' ? '繁體中文' : 'English'}）到{' '}
               <strong>{confirmTarget.email}</strong>。
@@ -298,7 +298,7 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
                 type="button"
                 disabled={processing}
                 onClick={() => setConfirmTarget(null)}
-                className="rounded-xl border border-stone-300 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
+                className="rounded-xl border border-zinc-300 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"
               >
                 返回
               </button>
@@ -306,7 +306,7 @@ export function AdminPage({ passcode, onAuthenticated, onOpenOrder }: AdminPageP
                 type="button"
                 disabled={processing}
                 onClick={handleConfirmAndSend}
-                className="rounded-xl bg-pink-600 py-2.5 text-sm font-bold text-white hover:bg-pink-700 disabled:bg-stone-300"
+                className="rounded-xl bg-violet-600 py-2.5 text-sm font-bold text-white hover:bg-violet-700 disabled:bg-zinc-300"
               >
                 {processing ? '處理中...' : '確認收款並寄信'}
               </button>
